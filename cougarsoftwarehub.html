@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cougar Software Hub</title>
+  <link rel="icon" type="image/png" href="logo-grizzly.png">
+  <meta name="theme-color" content="#0a121a">
+  <style>
+    :root {
+      --bg: #0a121a;
+      --card: #111d29;
+      --line: #22324a;
+      --text: #e8eef5;
+      --muted: #8a9bb0;
+      --ice: #b9c9dc;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(1000px 500px at 50% -10%, #1b2c40 0%, transparent 60%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.25rem;
+    }
+    main { width: 100%; max-width: 760px; text-align: center; }
+
+    .logo {
+      width: 168px; height: 168px;
+      filter: drop-shadow(0 12px 30px rgba(0,0,0,.55));
+      margin-bottom: 1.25rem;
+    }
+    .eyebrow {
+      letter-spacing: .45em;
+      font-size: .72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin: 0 0 .4rem;
+    }
+    h1 {
+      font-family: "Arial Narrow", "Impact", system-ui, sans-serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin: 0 0 .5rem;
+      color: var(--ice);
+    }
+    .lead { color: var(--muted); margin: 0 0 2.25rem; font-size: 1rem; }
+
+    .apps {
+      list-style: none; padding: 0; margin: 0;
+      display: grid; gap: 1rem;
+      grid-template-columns: 1fr;
+      text-align: left;
+    }
+    @media (min-width: 620px) {
+      .apps { grid-template-columns: 1fr 1fr; }
+      .apps li:last-child { grid-column: 1 / -1; }
+    }
+    .app a {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.1rem 1.25rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .app a::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+      background: var(--accent);
+    }
+    .app a:hover { transform: translateY(-2px); border-color: var(--accent); background: #142334; }
+    .app img {
+      width: 56px; height: 56px; border-radius: 12px; flex: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,.4);
+    }
+    .app .name { display: block; font-weight: 700; font-size: 1.08rem; color: var(--text); }
+    .app .desc { display: block; font-size: .9rem; color: var(--muted); margin-top: .2rem; line-height: 1.35; }
+    .app .arrow { margin-left: auto; color: var(--accent); font-size: 1.4rem; flex: none; }
+
+    .perfos   { --accent: #c8102e; }
+    .lognav   { --accent: #f2c14e; }
+    .clot     { --accent: #4f9a84; }
+
+    footer { margin-top: 2.5rem; color: #5a6b80; font-size: .8rem; letter-spacing: .05em; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="logo-grizzly.png" alt="Logo Grizzly">
+    <p class="eyebrow">Cougar Software</p>
+    <h1>Hub</h1>
+    <p class="lead">Choisissez l'application à ouvrir</p>
+
+    <ul class="apps">
+      <li class="app perfos">
+        <a href="https://louis-dp.github.io/Perfos/">
+          <img src="logo-grizzly.png" alt="">
+          <span>
+            <span class="name">Perfos</span>
+            <span class="desc">Abaques et calcul de performances</span>
+          </span>
+          <span class="arrow">›</span>
+        </a>
+      </li>
+      <li class="app lognav">
+        <a href="https://louis-dp.github.io/lognav/">
+          <img src="icon-lognav.png" alt="">
+          <span>
+            <span class="name">Log de navigation IFR</span>
+            <span class="desc">Préparation du log de navigation</span>
+          </span>
+          <span class="arrow">›</span>
+        </a>
+      </li>
+      <li class="app clot">
+        <a href="https://louis-dp.github.io/Clot-re-vols/">
+          <img src="icon-clotrevols.png" alt="">
+          <span>
+            <span class="name">Clôture des vols</span>
+            <span class="desc">Saisie des vols et récapitulatif des heures</span>
+          </span>
+          <span class="arrow">›</span>
+        </a>
+      </li>
+    </ul>
+
+    <footer>© Cougar Software</footer>
+  </main>
+</body>
+</html>
