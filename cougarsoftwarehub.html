@@ -91,6 +91,26 @@
     .lognav   { --accent: #f2c14e; }
     .clot     { --accent: #4f9a84; }
 
+    .guide { margin-top: 3rem; text-align: left; }
+    .guide h2 {
+      font-size: 1.25rem; color: var(--ice); text-transform: uppercase;
+      letter-spacing: .08em; text-align: center; margin: 0 0 1.25rem;
+    }
+    .guide details {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: .9rem 1.2rem; margin-bottom: .75rem;
+    }
+    .guide summary { cursor: pointer; font-weight: 700; color: var(--text); font-size: 1rem; }
+    .guide details[open] summary { margin-bottom: .75rem; color: var(--ice); }
+    .guide ol { margin: 0; padding-left: 1.25rem; color: var(--muted); line-height: 1.6; }
+    .guide ol li { margin-bottom: .35rem; }
+    .guide strong { color: var(--text); }
+    .guide code {
+      background: #0a121a; border: 1px solid var(--line); border-radius: 6px;
+      padding: .05rem .35rem; color: var(--ice); font-size: .88em;
+    }
+    .guide .note { color: var(--muted); font-size: .88rem; margin: .6rem 0 0; }
+
     footer { margin-top: 2.5rem; color: #5a6b80; font-size: .8rem; letter-spacing: .05em; }
   </style>
 </head>
@@ -133,6 +153,37 @@
         </a>
       </li>
     </ul>
+
+    <section class="guide">
+      <h2>Guide</h2>
+
+      <details>
+        <summary>Installer sur iPad</summary>
+        <ol>
+          <li>Ouvre le hub dans <strong>Safari</strong> (l'installation ne marche pas depuis Chrome sur iPad).</li>
+          <li>Touche le bouton <strong>Partager</strong> (carré avec une flèche vers le haut).</li>
+          <li>Fais défiler et touche <strong>Sur l'écran d'accueil</strong>.</li>
+          <li>Touche <strong>Ajouter</strong> en haut à droite.</li>
+        </ol>
+        <p class="note">Répète l'opération depuis le lien de chaque appli. L'icône apparaît sur l'écran d'accueil, et l'appli fonctionne ensuite hors ligne.</p>
+      </details>
+
+      <details>
+        <summary>Installer sur Android</summary>
+        <ol>
+          <li>Ouvre le hub dans <strong>Chrome</strong>.</li>
+          <li>Touche les <strong>trois points</strong> <code>⋮</code> en haut à droite.</li>
+          <li>Touche <strong>Installer l'application</strong> ou <strong>Ajouter à l'écran d'accueil</strong>.</li>
+          <li>Confirme avec <strong>Installer</strong> ou <strong>Ajouter</strong>.</li>
+        </ol>
+        <p class="note">Répète l'opération pour chaque appli. Sur certains téléphones, le libellé peut être légèrement différent.</p>
+      </details>
+
+      <details>
+        <summary>Mettre à jour une application (tablette)</summary>
+        <p class="note">La tablette doit être connectée à internet. Ouvre l'appli une fois, puis ferme-la et relance-la : la nouvelle version est utilisée au lancement suivant.</p>
+      </details>
+    </section>
 
     <footer>© Cougar Software</footer>
   </main>
