@@ -60,6 +60,7 @@
     }
     @media (min-width: 620px) {
       .apps { grid-template-columns: 1fr 1fr; }
+      .apps li:last-child { grid-column: 1 / -1; }
     }
     .app a {
       display: flex; align-items: center; gap: 1rem;
@@ -89,7 +90,6 @@
     .perfos   { --accent: #c8102e; }
     .lognav   { --accent: #f2c14e; }
     .clot     { --accent: #4f9a84; }
-    .cyprina  { --accent: #4fd4ff; }
 
     .guide { margin-top: 3rem; text-align: left; }
     .guide h2 {
@@ -152,16 +152,6 @@
           <span class="arrow">›</span>
         </a>
       </li>
-      <li class="app cyprina">
-        <a href="https://github.com/louis-dp/cyprina/archive/refs/heads/main.zip">
-          <img src="icon-cyprina.svg" alt="">
-          <span>
-            <span class="name">Cyprina</span>
-            <span class="desc">Préparation de nav sur carte. Télécharger (ZIP, pour ordinateur)</span>
-          </span>
-          <span class="arrow" aria-hidden="true">↓</span>
-        </a>
-      </li>
     </ul>
 
     <section class="guide">
@@ -176,7 +166,7 @@
           <li>Fais défiler et touche <strong>Sur l'écran d'accueil</strong>.</li>
           <li>Touche <strong>Ajouter</strong> en haut à droite.</li>
         </ol>
-        <p class="note">Reviens au hub et recommence pour chaque appli. Ouvre ensuite chaque appli une fois depuis sa nouvelle icône, avec internet : elle fonctionnera alors hors ligne. Cyprina n'est pas concernée, elle se télécharge sur ordinateur.</p>
+        <p class="note">Reviens au hub et recommence pour chaque appli. Ouvre ensuite chaque appli une fois depuis sa nouvelle icône, avec internet : elle fonctionnera alors hors ligne.</p>
       </details>
 
       <details>
@@ -188,7 +178,7 @@
           <li>Touche <strong>Installer l'application</strong> ou <strong>Ajouter à l'écran d'accueil</strong>.</li>
           <li>Confirme avec <strong>Installer</strong> ou <strong>Ajouter</strong>.</li>
         </ol>
-        <p class="note">Reviens au hub et recommence pour chaque appli. Ouvre ensuite chaque appli une fois depuis sa nouvelle icône, avec internet : elle fonctionnera alors hors ligne. Cyprina n'est pas concernée, elle se télécharge sur ordinateur. Selon l'appareil, les libellés peuvent être légèrement différents.</p>
+        <p class="note">Reviens au hub et recommence pour chaque appli. Ouvre ensuite chaque appli une fois depuis sa nouvelle icône, avec internet : elle fonctionnera alors hors ligne. Selon l'appareil, les libellés peuvent être légèrement différents.</p>
       </details>
 
       <details>
