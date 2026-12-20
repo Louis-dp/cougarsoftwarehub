@@ -4,25 +4,200 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cougar Software Hub</title>
+  <link rel="icon" type="image/png" href="logo-grizzly.png">
+  <meta name="theme-color" content="#0a121a">
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #f4f6f5; color: #1d2b26; margin: 0; padding: 2rem 1rem; }
-    main { max-width: 640px; margin: 0 auto; }
-    h1 { color: #2e5b4e; margin-bottom: 1.5rem; }
-    ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
-    a { display: block; background: #fff; border-left: 6px solid #2e5b4e; border-radius: 8px; padding: 1rem 1.25rem; text-decoration: none; color: inherit; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-    a:hover { background: #eaf2ef; }
-    strong { display: block; font-size: 1.1rem; color: #2e5b4e; }
-    span { font-size: .9rem; color: #55625c; }
+    :root {
+      --bg: #0a121a;
+      --card: #111d29;
+      --line: #22324a;
+      --text: #e8eef5;
+      --muted: #8a9bb0;
+      --ice: #b9c9dc;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(1000px 500px at 50% -10%, #1b2c40 0%, transparent 60%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.25rem;
+    }
+    main { width: 100%; max-width: 760px; text-align: center; }
+
+    .logo {
+      width: 168px; height: 168px;
+      filter: drop-shadow(0 12px 30px rgba(0,0,0,.55));
+      margin-bottom: 1.25rem;
+    }
+    .eyebrow {
+      letter-spacing: .45em;
+      font-size: .72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin: 0 0 .4rem;
+    }
+    h1 {
+      font-family: "Arial Narrow", "Impact", system-ui, sans-serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin: 0 0 .5rem;
+      color: var(--ice);
+    }
+    .lead { color: var(--muted); margin: 0 0 2.25rem; font-size: 1rem; }
+
+    .apps {
+      list-style: none; padding: 0; margin: 0;
+      display: grid; gap: 1rem;
+      grid-template-columns: 1fr;
+      text-align: left;
+    }
+    @media (min-width: 620px) {
+      .apps { grid-template-columns: 1fr 1fr; }
+    }
+    .app a {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.1rem 1.25rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .app a::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+      background: var(--accent);
+    }
+    .app a:hover { transform: translateY(-2px); border-color: var(--accent); background: #142334; }
+    .app img {
+      width: 56px; height: 56px; border-radius: 12px; flex: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,.4);
+    }
+    .app .name { display: block; font-weight: 700; font-size: 1.08rem; color: var(--text); }
+    .app .desc { display: block; font-size: .9rem; color: var(--muted); margin-top: .2rem; line-height: 1.35; }
+    .app .arrow { margin-left: auto; color: var(--accent); font-size: 1.4rem; flex: none; }
+
+    .perfos   { --accent: #c8102e; }
+    .lognav   { --accent: #f2c14e; }
+    .clot     { --accent: #4f9a84; }
+    .cyprina  { --accent: #4fd4ff; }
+
+    .guide { margin-top: 3rem; text-align: left; }
+    .guide h2 {
+      font-size: 1.25rem; color: var(--ice); text-transform: uppercase;
+      letter-spacing: .08em; text-align: center; margin: 0 0 1.25rem;
+    }
+    .guide details {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: .9rem 1.2rem; margin-bottom: .75rem;
+    }
+    .guide summary { cursor: pointer; font-weight: 700; color: var(--text); font-size: 1rem; }
+    .guide details[open] summary { margin-bottom: .75rem; color: var(--ice); }
+    .guide ol { margin: 0; padding-left: 1.25rem; color: var(--muted); line-height: 1.6; }
+    .guide ol li { margin-bottom: .35rem; }
+    .guide strong { color: var(--text); }
+    .guide code {
+      background: #0a121a; border: 1px solid var(--line); border-radius: 6px;
+      padding: .05rem .35rem; color: var(--ice); font-size: .88em;
+    }
+    .guide .note { color: var(--muted); font-size: .88rem; margin: .6rem 0 0; }
+
+    footer { margin-top: 2.5rem; color: #5a6b80; font-size: .8rem; letter-spacing: .05em; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Cougar Software Hub</h1>
-    <ul>
-      <li><a href="https://louis-dp.github.io/Perfos/"><strong>Perfos</strong><span>Abaques et calcul de performances</span></a></li>
-      <li><a href="https://louis-dp.github.io/lognav/"><strong>Log de navigation IFR</strong><span>Préparation du log de navigation</span></a></li>
-      <li><a href="https://louis-dp.github.io/Clot-re-vols/"><strong>Clôture des vols</strong><span>Saisie des vols et récapitulatif des heures</span></a></li>
+    <img class="logo" src="logo-grizzly.png" alt="Logo Grizzly">
+    <p class="eyebrow">Cougar Software</p>
+    <h1>Hub</h1>
+    <p class="lead">Choisissez votre application</p>
+
+    <ul class="apps">
+      <li class="app perfos">
+        <a href="https://louis-dp.github.io/Perfos/">
+          <img src="logo-grizzly.png" alt="">
+          <span>
+            <span class="name">Perfos</span>
+            <span class="desc">Abaques et calcul de performances</span>
+          </span>
+          <span class="arrow">›</span>
+        </a>
+      </li>
+      <li class="app lognav">
+        <a href="https://louis-dp.github.io/lognav/">
+          <img src="icon-lognav.png" alt="">
+          <span>
+            <span class="name">Log de navigation IFR</span>
+            <span class="desc">Préparation du log de navigation</span>
+          </span>
+          <span class="arrow">›</span>
+        </a>
+      </li>
+      <li class="app clot">
+        <a href="https://louis-dp.github.io/Clot-re-vols/">
+          <img src="icon-clotrevols.png" alt="">
+          <span>
+            <span class="name">Clôture des vols</span>
+            <span class="desc">Saisie des vols et récapitulatif des heures</span>
+          </span>
+          <span class="arrow">›</span>
+        </a>
+      </li>
+      <li class="app cyprina">
+        <a href="https://github.com/louis-dp/cyprina/archive/refs/heads/main.zip">
+          <img src="icon-cyprina.svg" alt="">
+          <span>
+            <span class="name">Cyprina</span>
+            <span class="desc">Préparation de nav sur carte. Télécharger (ZIP, pour ordinateur)</span>
+          </span>
+          <span class="arrow" aria-hidden="true">↓</span>
+        </a>
+      </li>
     </ul>
+
+    <section class="guide">
+      <h2>Guide</h2>
+
+      <details>
+        <summary>Installer sur iPad</summary>
+        <ol>
+          <li>Ouvre le hub dans <strong>Safari</strong>.</li>
+          <li>Touche la carte de l'appli à installer et attends qu'elle s'affiche.</li>
+          <li>Touche le bouton <strong>Partager</strong> (carré avec une flèche vers le haut).</li>
+          <li>Fais défiler et touche <strong>Sur l'écran d'accueil</strong>.</li>
+          <li>Touche <strong>Ajouter</strong> en haut à droite.</li>
+        </ol>
+        <p class="note">Reviens au hub et recommence pour chaque appli. Ouvre ensuite chaque appli une fois depuis sa nouvelle icône, avec internet : elle fonctionnera alors hors ligne. Cyprina n'est pas concernée, elle se télécharge sur ordinateur.</p>
+      </details>
+
+      <details>
+        <summary>Installer sur Android</summary>
+        <ol>
+          <li>Ouvre le hub dans <strong>Chrome</strong>.</li>
+          <li>Touche la carte de l'appli à installer et attends qu'elle s'affiche.</li>
+          <li>Touche les <strong>trois points</strong> <code>⋮</code> en haut à droite.</li>
+          <li>Touche <strong>Installer l'application</strong> ou <strong>Ajouter à l'écran d'accueil</strong>.</li>
+          <li>Confirme avec <strong>Installer</strong> ou <strong>Ajouter</strong>.</li>
+        </ol>
+        <p class="note">Reviens au hub et recommence pour chaque appli. Ouvre ensuite chaque appli une fois depuis sa nouvelle icône, avec internet : elle fonctionnera alors hors ligne. Cyprina n'est pas concernée, elle se télécharge sur ordinateur. Selon l'appareil, les libellés peuvent être légèrement différents.</p>
+      </details>
+
+      <details>
+        <summary>Mettre à jour une application (tablette)</summary>
+        <p class="note">La tablette doit être connectée à internet. Ouvre l'appli une fois, puis ferme-la et relance-la : la nouvelle version est utilisée au lancement suivant.</p>
+      </details>
+    </section>
+
+    <footer>© Cougar Software</footer>
   </main>
 </body>
 </html>
